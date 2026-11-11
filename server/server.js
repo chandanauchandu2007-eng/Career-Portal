@@ -4,6 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import dns from "node:dns";
 import authRoutes from "./routes/auth.js";
+import careerRoutes from "./routes/careers.js";
 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
@@ -15,6 +16,7 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
+app.use("/api/careers", careerRoutes);
 
 mongoose
   .connect(process.env.MONGO_URI)
