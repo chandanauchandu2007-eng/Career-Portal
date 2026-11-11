@@ -1,23 +1,37 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [text, setText] = useState("");
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const q = text.trim();
+    navigate(q ? `/careers?q=${encodeURIComponent(q)}` : "/careers");
+  };
 
   return (
     <header className="navbar">
       <div className="navbar-inner">
         <Link to="/" className="brand">{t("appName")}</Link>
 
-        <input
-          className="search"
-          type="text"
-          placeholder={t("searchPlaceholder")}
-        />
+        <form className="search-form" onSubmit={handleSearch}>
+          <input
+            className="search"
+            type="text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder={t("searchPlaceholder")}
+          />
+        </form>
 
         <nav className="nav-links">
+          <Link to="/careers">{t("careers")}</Link>
           {user ? (
             <>
               <Link to="/dashboard">{user.name}</Link>
