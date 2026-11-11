@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
+  const { user, logout } = useAuth();
 
   return (
     <header className="navbar">
@@ -16,8 +18,17 @@ export default function Navbar() {
         />
 
         <nav className="nav-links">
-          <Link to="/login">{t("login")}</Link>
-          <Link to="/register">{t("signup")}</Link>
+          {user ? (
+            <>
+              <Link to="/dashboard">{user.name}</Link>
+              <button className="link-btn" onClick={logout}>{t("logout")}</button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">{t("login")}</Link>
+              <Link to="/register">{t("signup")}</Link>
+            </>
+          )}
           <select
             className="lang-select"
             aria-label={t("language")}

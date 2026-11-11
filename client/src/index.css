@@ -44,3 +44,18 @@ body {
 @media (max-width: 600px) {
   .hero h1 { font-size: 1.5rem; }
 }
+.auth-card {
+  max-width: 420px; margin: 24px auto; background: #fff; padding: 28px;
+  border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.auth-card h2 { margin-top: 0; }
+.auth-card label { display: block; margin: 14px 0 6px; font-weight: 500; font-size: 0.9rem; }
+.auth-card input, .auth-card select {
+  width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;
+}
+.auth-card .btn-primary { width: 100%; margin-top: 20px; }
+.auth-card .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+.error { color: #c62828; background: #fdecea; padding: 8px 12px; border-radius: 4px; margin: 14px 0 0; font-size: 0.9rem; }
+.auth-switch { text-align: center; margin-top: 18px; font-size: 0.9rem; }
+.auth-switch a { color: var(--blue); font-weight: 500; }
+.link-btn { background: none; border: none; color: #fff; font: inherit; font-weight: 500; cursor: pointer; padding: 0; }
