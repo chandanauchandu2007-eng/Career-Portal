@@ -106,3 +106,27 @@ body {
 @media (max-width: 800px) {
   .careers-layout { grid-template-columns: 1fr; }
 }
+.test-card { max-width: 760px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.test-card h2 { margin-top: 0; }
+.progress { height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; margin-top: 16px; }
+.progress-bar { height: 100%; background: var(--blue); transition: width 0.2s; }
+.progress-text { font-size: 0.85rem; color: #666; margin: 6px 0 20px; }
+.question { border: none; padding: 0; margin: 0 0 22px; }
+.question legend { font-weight: 500; margin-bottom: 10px; padding: 0; }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.scale-option { border: 1px solid #ccc; border-radius: 6px; padding: 10px 4px; text-align: center; font-size: 0.8rem; cursor: pointer; }
+.scale-option input { display: none; }
+.scale-option.selected { background: var(--blue); color: #fff; border-color: var(--blue); }
+.test-card .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.bar-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.bar-label { width: 170px; font-size: 0.9rem; }
+.bar-track { flex: 1; height: 14px; background: #e0e0e0; border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--blue); }
+.why { margin: 0; font-size: 0.85rem; color: #388e3c; font-weight: 500; }
+.section-title { margin: 24px 0 12px; }
+
+@media (max-width: 600px) {
+  .scale { grid-template-columns: 1fr; }
+  .bar-label { width: 110px; }
+}

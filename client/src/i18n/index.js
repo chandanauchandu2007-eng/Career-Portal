@@ -7,15 +7,18 @@ import kn from "./locales/kn.json";
 import enCareers from "./locales/en-careers.json";
 import hiCareers from "./locales/hi-careers.json";
 import knCareers from "./locales/kn-careers.json";
+import enTest from "./locales/en-test.json";
+import hiTest from "./locales/hi-test.json";
+import knTest from "./locales/kn-test.json";
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: { ...en, ...enCareers } },
-      hi: { translation: { ...hi, ...hiCareers } },
-      kn: { translation: { ...kn, ...knCareers } },
+      en: { translation: { ...en, ...enCareers, ...enTest } },
+      hi: { translation: { ...hi, ...hiCareers, ...hiTest } },
+      kn: { translation: { ...kn, ...knCareers, ...knTest } },
     },
     fallbackLng: "en",
     supportedLngs: ["en", "hi", "kn"],

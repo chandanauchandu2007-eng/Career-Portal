@@ -32,6 +32,7 @@ export default function Navbar() {
 
         <nav className="nav-links">
           <Link to="/careers">{t("careers")}</Link>
+          <Link to="/test">{t("test")}</Link>
           {user ? (
             <>
               <Link to="/dashboard">{user.name}</Link>

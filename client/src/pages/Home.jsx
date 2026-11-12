@@ -10,7 +10,7 @@ export default function Home() {
       <p>{t("heroSubtitle")}</p>
       <div className="hero-actions">
         <Link to="/careers" className="btn-primary btn-link">{t("browseCareers")}</Link>
-        <button className="btn-primary">{t("startTest")}</button>
+        <Link to="/test" className="btn-primary btn-link">{t("startTest")}</Link>
       </div>
     </section>
   );
