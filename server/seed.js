@@ -1,9 +1,6 @@
-import mongoose from "mongoose";
 import dotenv from "dotenv";
-import dns from "node:dns";
-import Career from "./models/Career.js";
+import { getSupabaseClient } from "./db.js";
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
 dotenv.config();
 
 const careers = [
@@ -97,8 +94,25 @@ const careers = [
   },
 ];
 
-await mongoose.connect(process.env.MONGO_URI);
-await Career.deleteMany({});
-await Career.insertMany(careers);
-console.log(`Seeded ${careers.length} careers`);
-await mongoose.disconnect();
+const rows = careers.map((career) => ({
+  slug: career.slug,
+  title: career.title,
+  summary: career.summary,
+  stream: career.stream,
+  avg_salary_lpa: career.avgSalaryLPA,
+  demand: career.demand,
+  duration: career.duration,
+  skills: career.skills,
+  exams: career.exams,
+}));
+
+const { error } = await getSupabaseClient()
+  .from("careers")
+  .upsert(rows, { onConflict: "slug" });
+
+if (error) {
+  console.error("Failed to seed careers:", error.message);
+  process.exitCode = 1;
+} else {
+  console.log(`Seeded ${careers.length} careers`);
+}

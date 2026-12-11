@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../api.js";
-import { pick } from "../utils.js";
+import { pickCareerText } from "../utils.js";
 
 export default function CareerDetail() {
   const { slug } = useParams();
@@ -10,6 +10,9 @@ export default function CareerDetail() {
   const lang = i18n.resolvedLanguage;
   const [career, setCareer] = useState(null);
   const [error, setError] = useState("");
+
+  const translationKey = (value) =>
+    String(value).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
   useEffect(() => {
     let ignore = false;
@@ -36,8 +39,8 @@ export default function CareerDetail() {
 
       {career && (
         <article className="detail">
-          <h1>{pick(career.title, lang)}</h1>
-          <p>{pick(career.summary, lang)}</p>
+          <h1>{pickCareerText(career, "title", lang, t)}</h1>
+          <p>{pickCareerText(career, "summary", lang, t)}</p>
 
           <div className="stats">
             <div className="stat">
@@ -54,21 +57,25 @@ export default function CareerDetail() {
             </div>
             <div className="stat">
               <span>{t("duration")}</span>
-              <strong>{career.duration}</strong>
+              <strong>{t(`duration_${translationKey(career.duration)}`, { defaultValue: career.duration })}</strong>
             </div>
           </div>
 
           <h3>{t("skills")}</h3>
           <div className="chips">
             {career.skills.map((s) => (
-              <span className="chip" key={s}>{s}</span>
+              <span className="chip" key={s}>
+                {t(`skill_${translationKey(s)}`, { defaultValue: s })}
+              </span>
             ))}
           </div>
 
           <h3>{t("exams")}</h3>
           <div className="chips">
             {career.exams.map((e) => (
-              <span className="chip" key={e}>{e}</span>
+              <span className="chip" key={e}>
+                {t(`exam_${translationKey(e)}`, { defaultValue: e })}
+              </span>
             ))}
           </div>
 

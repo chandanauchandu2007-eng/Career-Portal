@@ -1,16 +1,11 @@
 export const AREAS = ["logical", "numerical", "verbal", "creative", "technical"];
 
 export const QUESTIONS = [
-  { id: 1, area: "logical" },
-  { id: 2, area: "logical" },
-  { id: 3, area: "numerical" },
-  { id: 4, area: "numerical" },
-  { id: 5, area: "verbal" },
-  { id: 6, area: "verbal" },
-  { id: 7, area: "creative" },
-  { id: 8, area: "creative" },
-  { id: 9, area: "technical" },
-  { id: 10, area: "technical" },
+  { id: 1, area: "technical", type: "choice" },
+  { id: 2, area: "numerical", type: "choice" },
+  { id: 3, area: "creative", type: "scenario" },
+  { id: 4, area: "verbal", type: "choice" },
+  { id: 5, area: "technical", type: "scenario" },
 ];
 
 // How important each area is for each career (simple prototype rules)
@@ -25,13 +20,43 @@ export const CAREER_WEIGHTS = {
   "mechanical-engineer": { technical: 4, numerical: 2, logical: 2, creative: 1 },
 };
 
+const CHOICE_AFFINITIES = {
+  1: [["technical", "logical"], ["technical", "numerical"], ["verbal", "logical"], ["creative", "verbal"]],
+  2: [["numerical", "logical"], ["numerical", "technical"], ["verbal", "creative"], ["technical", "creative"]],
+  3: [["creative", "verbal"], ["creative", "technical"], ["verbal", "logical"], ["technical", "numerical"]],
+  4: [["verbal", "creative"], ["logical", "verbal"], ["numerical", "logical"], ["creative", "technical"]],
+  5: [["technical", "logical"], ["numerical", "logical"], ["verbal", "creative"], ["verbal", "logical"]],
+  6: [["logical"], ["numerical"], ["creative"], ["verbal"]],
+  7: null,
+  8: [["creative"], ["creative", "verbal"], ["technical", "creative"], ["logical", "verbal"]],
+  9: [["verbal", "creative"], ["creative", "verbal"], ["technical", "verbal"], ["verbal", "logical"]],
+  10: [["technical", "logical"], ["technical"], ["verbal"], ["creative"]],
+  11: [["logical"], ["verbal", "creative"], ["technical", "logical"], ["verbal"]],
+  12: [["numerical", "logical"], ["numerical", "verbal"], ["numerical", "logical"], ["numerical", "technical"]],
+  13: null,
+  14: [["creative"], ["technical", "creative"], ["creative", "verbal"], ["technical", "creative"]],
+  15: null,
+  16: [["logical"], ["verbal"], ["technical"], ["creative", "technical"]],
+  17: [["numerical", "logical"], ["verbal", "logical"], ["creative", "verbal"], ["verbal", "logical"]],
+  18: [["verbal", "creative"], ["verbal"], ["creative", "verbal"], ["verbal", "logical"]],
+};
+
 // answers = { 1: 4, 2: 5, ... }  (each answer is 1 to 5)  ->  scores 0 to 100 per area
 export function scoreAnswers(answers) {
   const sums = {};
   const counts = {};
   QUESTIONS.forEach((q) => {
-    sums[q.area] = (sums[q.area] || 0) + (answers[q.id] - 1);
-    counts[q.area] = (counts[q.area] || 0) + 1;
+    if (q.type === "rating") {
+      const normalized = (answers[q.id] - 1) / 4;
+      sums[q.area] = (sums[q.area] || 0) + normalized * 4;
+      counts[q.area] = (counts[q.area] || 0) + 1;
+    } else {
+      const selected = CHOICE_AFFINITIES[q.id]?.[answers[q.id] - 1] || [q.area];
+      selected.forEach((area) => {
+        sums[area] = (sums[area] || 0) + (selected.length === 1 ? 4 : 3);
+        counts[area] = (counts[area] || 0) + 1;
+      });
+    }
   });
   const scores = {};
   AREAS.forEach((a) => {

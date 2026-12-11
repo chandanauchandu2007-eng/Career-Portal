@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "../api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { AREAS, rankCareers } from "../careerWeights.js";
-import { pick } from "../utils.js";
+import { pick, pickCareerText } from "../utils.js";
 
 export default function Result() {
   const { t, i18n } = useTranslation();
@@ -15,6 +15,8 @@ export default function Result() {
   const [loading, setLoading] = useState(true);
   const [missing, setMissing] = useState(false);
   const [error, setError] = useState("");
+  const [aiAdvice, setAiAdvice] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -56,6 +58,26 @@ export default function Result() {
     );
   }
 
+  const getAiAdvice = async () => {
+    setAiLoading(true);
+    setAiAdvice("");
+    try {
+      const interests = matches
+        .flatMap((item) => item.topAreas)
+        .map((area) => t(`area_${area}`))
+        .join(", ");
+      const result = await api("/api/careers/recommend", {
+        method: "POST",
+        body: { scores, interests },
+      });
+      setAiAdvice(result.recommendation);
+    } catch (err) {
+      setAiAdvice(err.message);
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
   return (
     <div>
       <section className="detail">
@@ -77,14 +99,24 @@ export default function Result() {
         {matches.map(({ career, match, topAreas }) => (
           <Link key={career._id} to={`/careers/${career.slug}`} className="card">
             <span className="badge badge-high">{t("matchPercent", { value: match })}</span>
-            <h3>{pick(career.title, lang)}</h3>
-            <p className="card-summary">{pick(career.summary, lang)}</p>
+            <h3>{pickCareerText(career, "title", lang, t)}</h3>
+            <p className="card-summary">{pickCareerText(career, "summary", lang, t)}</p>
             <p className="why">
               {t("whyMatch", { areas: topAreas.map((a) => t(`area_${a}`)).join(", ") })}
             </p>
           </Link>
         ))}
       </div>
+
+      <section className="ai-recommendation">
+        <span className="section-kicker">{t("aiCareerGuide")}</span>
+        <h3>{t("personalizedExplanation")}</h3>
+        <p>{t("personalizedExplanationLead")}</p>
+        <button className="btn-primary" type="button" onClick={getAiAdvice} disabled={aiLoading}>
+          {aiLoading ? t("pleaseWait") : t("explainMatches")}
+        </button>
+        {aiAdvice && <div className="ai-response">{aiAdvice}</div>}
+      </section>
 
       <p className="note">{t("testNote")}</p>
       <Link to="/test" className="back-link">{t("retake")}</Link>

@@ -1,0 +1,23 @@
+{
+  "calendar": "कैलेंडर",
+  "calTitle": "परीक्षाएं, छात्रवृत्तियां और प्लेसमेंट",
+  "allTypes": "सभी प्रकार",
+  "typeLabel": "प्रकार",
+  "type_exam": "परीक्षा",
+  "type_scholarship": "छात्रवृत्ति",
+  "type_placement": "प्लेसमेंट",
+  "daysLeft": "{{n}} दिन शेष",
+  "dueToday": "आज",
+  "closingSoon": "जल्द बंद",
+  "noEvents": "कोई आगामी कार्यक्रम नहीं।",
+  "addEvent": "कार्यक्रम जोड़ें",
+  "eventTitle": "शीर्षक",
+  "eventDate": "तारीख",
+  "addBtn": "कार्यक्रम जोड़ें",
+  "calNote": "तारीखें प्रोटोटाइप के लिए नमूना मान हैं।",
+  "alertsEyebrow": "कैलेंडर और अलर्ट",
+  "alertsTitle": "महत्वपूर्ण तारीखें, एक ही जगह।",
+  "alertsSubtitle": "परीक्षाएं · छात्रवृत्तियां · प्लेसमेंट · समय-सीमाएं",
+  "alertsFilter": "फ़िल्टर",
+  "upcoming": "आगामी"
+}

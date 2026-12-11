@@ -21,27 +21,29 @@ export default function Navbar() {
         <Link to="/" className="brand">{t("appName")}</Link>
 
         <form className="search-form" onSubmit={handleSearch}>
+          <button className="search-submit" type="submit" aria-label={t("searchPlaceholder")}>
+            <span aria-hidden="true">⌕</span>
+          </button>
           <input
             className="search"
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
           />
         </form>
 
-        <nav className="nav-links">
-          <Link to="/careers">{t("careers")}</Link>
-          <Link to="/test">{t("test")}</Link>
+        <div className="navbar-actions">
           {user ? (
             <>
-              <Link to="/dashboard">{user.name}</Link>
-              <button className="link-btn" onClick={logout}>{t("logout")}</button>
+              <Link className="account-link" to="/dashboard">{user.name}</Link>
+              <button className="account-button" onClick={logout}>{t("logout")}</button>
             </>
           ) : (
             <>
-              <Link to="/login">{t("login")}</Link>
-              <Link to="/register">{t("signup")}</Link>
+              <Link className="account-link" to="/login">{t("login")}</Link>
+              <Link className="account-button" to="/register">{t("signup")}</Link>
             </>
           )}
           <select
@@ -54,6 +56,18 @@ export default function Navbar() {
             <option value="hi">हिन्दी</option>
             <option value="kn">ಕನ್ನಡ</option>
           </select>
+        </div>
+      </div>
+      <div className="nav-secondary">
+        <nav className="nav-secondary-inner" aria-label={t("home")}>
+          <Link to="/">{t("home")}</Link>
+          <Link to="/careers">{t("careers")}</Link>
+          <Link to="/test">{t("test")}</Link>
+          <Link to="/calendar">{t("calendar")}</Link>
+          <Link to="/counselors">{t("counselors")}</Link>
+          <Link to="/alerts">{t("alerts")}</Link>
+          <Link to="/trends">{t("trends")}</Link>
+          <Link to="/about">{t("about")}</Link>
         </nav>
       </div>
     </header>

@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/server": "^1.9.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "i18next": "^27.1.1",
     "i18next-browser-languagedetector": "^8.3.0",
     "react": "^19.3.1",

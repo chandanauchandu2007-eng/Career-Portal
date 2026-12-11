@@ -1,0 +1,23 @@
+{
+  "calendar": "Calendar",
+  "calTitle": "Exams, scholarships and placements",
+  "allTypes": "All types",
+  "typeLabel": "Type",
+  "type_exam": "Exam",
+  "type_scholarship": "Scholarship",
+  "type_placement": "Placement",
+  "daysLeft": "{{n}} days left",
+  "dueToday": "Today",
+  "closingSoon": "Closing soon",
+  "noEvents": "No upcoming events.",
+  "addEvent": "Add an event",
+  "eventTitle": "Title",
+  "eventDate": "Date",
+  "addBtn": "Add event",
+  "calNote": "Dates are sample values for the prototype.",
+  "alertsEyebrow": "CALENDAR & ALERTS",
+  "alertsTitle": "Important dates, in one place.",
+  "alertsSubtitle": "Exams · Scholarships · Placements · Deadlines",
+  "alertsFilter": "Filters",
+  "upcoming": "Upcoming"
+}

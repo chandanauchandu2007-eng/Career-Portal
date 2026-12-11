@@ -1,19 +1,33 @@
-import mongoose from "mongoose";
+import { getSupabaseClient } from "../db.js";
 
-const score = () => ({ type: Number, min: 0, max: 100, required: true });
+const toTestResult = (row) => ({
+  _id: row.id,
+  user: row.user_id,
+  scores: row.scores,
+  createdAt: row.created_at,
+  updatedAt: row.updated_at,
+});
 
-const testResultSchema = new mongoose.Schema(
-  {
-    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    scores: {
-      logical: score(),
-      numerical: score(),
-      verbal: score(),
-      creative: score(),
-      technical: score(),
-    },
-  },
-  { timestamps: true }
-);
+const create = async (userId, scores) => {
+  const { data, error } = await getSupabaseClient()
+    .from("test_results")
+    .insert({ user_id: userId, scores })
+    .select("*")
+    .single();
+  if (error) throw error;
+  return toTestResult(data);
+};
 
-export default mongoose.model("TestResult", testResultSchema);
+const findLatestByUser = async (userId) => {
+  const { data, error } = await getSupabaseClient()
+    .from("test_results")
+    .select("*")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  return data ? toTestResult(data) : null;
+};
+
+export default { create, findLatestByUser };

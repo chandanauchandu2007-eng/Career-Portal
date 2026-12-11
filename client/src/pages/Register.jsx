@@ -10,6 +10,13 @@ export default function Register() {
   const [form, setForm] = useState({ name: "", email: "", password: "", role: "student" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [recentEmails] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("recentEmails") || "[]");
+    } catch {
+      return [];
+    }
+  });
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
@@ -19,6 +26,9 @@ export default function Register() {
     setBusy(true);
     try {
       await register(form);
+      const normalizedEmail = form.email.trim().toLowerCase();
+      const updated = [normalizedEmail, ...recentEmails.filter((item) => item !== normalizedEmail)].slice(0, 5);
+      localStorage.setItem("recentEmails", JSON.stringify(updated));
       navigate("/dashboard");
     } catch (err) {
       setError(err.message);
@@ -35,7 +45,17 @@ export default function Register() {
         <input type="text" value={form.name} onChange={update("name")} required />
 
         <label>{t("email")}</label>
-        <input type="email" value={form.email} onChange={update("email")} required />
+        <input
+          type="email"
+          value={form.email}
+          onChange={update("email")}
+          list="recent-register-emails"
+          autoComplete="email"
+          required
+        />
+        <datalist id="recent-register-emails">
+          {recentEmails.map((item) => <option key={item} value={item} />)}
+        </datalist>
 
         <label>{t("password")}</label>
         <input type="password" value={form.password} onChange={update("password")} minLength={6} required />
@@ -45,6 +65,7 @@ export default function Register() {
           <option value="student">{t("role_student")}</option>
           <option value="counselor">{t("role_counselor")}</option>
           <option value="institution">{t("role_institution")}</option>
+          <option value="admin">{t("role_admin")}</option>
         </select>
 
         {error && <p className="error">{error}</p>}

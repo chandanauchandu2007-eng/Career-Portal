@@ -20,7 +20,7 @@ router.post("/results", protect, async (req, res) => {
       clean[area] = Math.round(value);
     }
 
-    const result = await TestResult.create({ user: req.user.id, scores: clean });
+    const result = await TestResult.create(req.user.id, clean);
     res.status(201).json(result);
   } catch (err) {
     console.error(err);
@@ -31,7 +31,7 @@ router.post("/results", protect, async (req, res) => {
 // GET /api/test/results/latest  (the newest result of the logged-in user)
 router.get("/results/latest", protect, async (req, res) => {
   try {
-    const result = await TestResult.findOne({ user: req.user.id }).sort({ createdAt: -1 });
+    const result = await TestResult.findLatestByUser(req.user.id);
     if (!result) return res.status(404).json({ message: "No test taken yet" });
     res.json(result);
   } catch (err) {
